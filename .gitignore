@@ -1,0 +1,7 @@
+node_modules/
+tests/artifacts/
+.wrangler/
+.DS_Store
+# Client source files are kept locally, not in this public repository.
+# Their checksums are in originals/SHA256SUMS.
+originals/*.html

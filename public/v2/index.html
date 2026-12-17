@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ah Ma Chi Mian 阿嬤吃麵 · Teochew Noodles</title>
+<meta name="description" content="Order Ah Ma Chi Mian’s Teochew noodles for delivery or pick-up: Yuan Yang Noodles, Ah Ma Laksa, Scallop Mee Sua and more.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fcf0e1">
+<link rel="icon" href="../shared/img/logo.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/hero-yuanyang.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/css/order.css">
+<link rel="stylesheet" href="styles/main.css">
+<script type="module" src="scripts/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<header class="site-header" id="top">
+  <a class="brand" href="./" aria-label="Ah Ma Chi Mian, home"><img src="../shared/img/logo.webp" alt="" width="55" height="58"><span>AH MA CHI MIAN</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#menu">Menu</a>
+    <button type="button" data-nav="story">Our Story</button>
+    <button type="button" data-nav="outlets">Outlets</button>
+    <button type="button" data-nav="track" hidden>Track order</button>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="loc" data-nav="outlets" aria-label="Change outlet"><span class="loc-pin" data-icon="pin"></span><span data-outlet-name>Wisma Atria</span></button>
+    <button type="button" class="cart-btn" id="cart-btn" data-nav="cart"><span data-icon="bag"></span><span class="cart-label">Cart</span><span class="count" data-cart-count>(0)</span></button>
+    <button type="button" class="menu-btn" data-nav="nav" aria-label="Open navigation"><span data-icon="menu"></span></button>
+  </div>
+</header>
+
+<main>
+  <h1 class="sr-only">Ah Ma Chi Mian 阿嬤吃麵 · Teochew noodles</h1>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Ah Ma’s signatures">
+    <div class="hero-slides" id="hero-slides"></div>
+    <div class="hero-arrows">
+      <button type="button" class="arrow" data-hero="-1" aria-label="Previous signature dish"><span data-icon="left"></span></button>
+      <button type="button" class="arrow" data-hero="1" aria-label="Next signature dish"><span data-icon="right"></span></button>
+    </div>
+  </section>
+
+  <div class="trim" aria-hidden="true"></div>
+
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="tools">
+      <div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
+      <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search dishes…" aria-label="Search dishes" autocomplete="off" enterkeyhint="search"></label>
+      <button type="button" class="store" data-nav="outlets"><span data-icon="pin"></span><span data-outlet-name>Wisma Atria</span><span data-icon="chevron"></span></button>
+    </div>
+    <div class="menu-head">
+      <h2 id="menu-title">Our Menu</h2>
+      <div class="seg mode" id="mode" role="group" aria-label="Order type"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-brand"><img src="../shared/img/logo.webp" alt="" width="44" height="46" loading="lazy"><div><b>阿嬤吃麵 · Ah Ma Chi Mian</b><p>Teochew noodles, made the way Ah Ma made them.</p></div></div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#menu">Menu</a>
+    <button type="button" data-nav="story">Our story</button>
+    <button type="button" data-nav="outlets">Outlets</button>
+  </nav>
+  <p class="foot-meta"><span>Wisma Atria · Jurong Point · Parkway Parade</span><span>© <span data-year>2026</span> Ah Ma Chi Mian</span><button type="button" class="start-over" data-nav="reset">Start over</button></p>
+</footer>
+
+<div class="cart-bar" id="cart-bar" hidden><button type="button" class="btn btn-primary wide" data-nav="cart"><span data-bar-count></span><span data-bar-total></span></button></div>
+<dialog class="dlg" id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

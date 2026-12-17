@@ -1,0 +1,25 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+/*.html
+  Cache-Control: no-cache
+
+/v1/
+  Cache-Control: no-cache
+
+/v2/
+  Cache-Control: no-cache
+
+/shared/img/*
+  Cache-Control: public, max-age=604800
+
+/v1/assets/*
+  Cache-Control: public, max-age=604800
+
+/v2/assets/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ah Ma Chi Mian 阿嬤吃麵 · Ah Ma’s Favourites</title>
+<meta name="description" content="Spin the table and build your bowl: Ah Ma Specialty Noodle, Scallop Mee Sua and Ah Ma Laksa for pick-up or delivery.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff7e9">
+<link rel="icon" href="../shared/img/logo.webp" type="image/webp">
+<link rel="preload" as="image" href="../shared/img/bowl-specialty.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/css/order.css">
+<link rel="stylesheet" href="styles/main.css">
+<script type="module" src="scripts/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Ah Ma Chi Mian, home"><img src="../shared/img/logo.webp" alt="" width="49" height="52"><span>AH MA CHI MIAN</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#menu">Menu</a>
+    <button type="button" data-nav="story">Our story</button>
+    <button type="button" data-nav="outlets">Outlets</button>
+    <button type="button" data-nav="track" hidden>Track order</button>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="cart-btn" id="cart-btn" data-nav="cart"><span data-icon="bag"></span><span>Cart <span data-cart-count>(0)</span></span></button>
+    <button type="button" class="menu-btn" data-nav="nav" aria-label="Open navigation"><span data-icon="menu"></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Ah Ma’s favourites, spin the table">
+    <h1><span class="star" aria-hidden="true">✦</span> Ah Ma’s Favourites <span class="star" aria-hidden="true">✦</span></h1>
+    <div class="table" aria-hidden="true"><img src="assets/table.webp" alt="" width="627" height="627" fetchpriority="high"><span class="sheen"></span></div>
+    <div class="ring" id="ring"></div>
+    <button type="button" class="nav-arrow prev" data-spin="-1" aria-label="Previous dish"><span data-icon="left"></span></button>
+    <button type="button" class="nav-arrow next" data-spin="1" aria-label="Next dish"><span data-icon="right"></span></button>
+    <div class="label" id="label" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="menu" aria-labelledby="menu-title">
+    <div class="layout">
+      <div>
+        <div class="menu-top">
+          <h2 id="menu-title">Our Menu</h2>
+          <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search dishes…" aria-label="Search dishes" autocomplete="off" enterkeyhint="search"></label>
+          <button type="button" class="store" id="store" data-nav="outlets"></button>
+        </div>
+        <div class="tabs" id="cats" role="group" aria-label="Menu categories"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <aside class="panel" id="side" aria-label="Your cart"></aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <b>阿嬤吃麵 · Ah Ma Chi Mian</b>
+  <nav aria-label="Footer"><button type="button" data-nav="story">Our story</button><button type="button" data-nav="outlets">Outlets</button></nav>
+  <span class="foot-meta">© <span data-year>2026</span> Ah Ma Chi Mian</span>
+  <button type="button" class="start-over" data-nav="reset">Start over</button>
+</footer>
+
+<div class="cart-bar" id="cart-bar" hidden><button type="button" class="btn btn-primary wide" data-nav="cart"><span data-bar-count></span><span data-bar-total></span></button></div>
+<dialog class="dlg" id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
