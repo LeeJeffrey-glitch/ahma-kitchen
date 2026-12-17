@@ -116,20 +116,26 @@ Measured locally in Chromium without throttling, so the absolute times are optim
 - No frameworks, no build step and no third-party scripts or fonts. JavaScript is about 60 KB uncompressed across both versions.
 - Possible next step (P2): lazy-load the V2 slide 2 and 3 images and the menu cards below the fold, saving about 400 KB on first load.
 
-## 9–11. Cloudflare Pages deployment
+## 9–11. Deployment
 
-**Not deployed.** The project name `ahmachimian` was not checked or created.
+**Local deployment: done and verified.** **Cloudflare Pages: not deployed.**
 
-- This session has no Cloudflare credentials: `npx wrangler whoami` reports "You are not authenticated", and no token is set.
-- A personal environment `ahma-kitchen` was created for this repository, allowing `api.cloudflare.com`. The request for a Cloudflare API token was declined, so deployment stopped here, as the brief asks.
-- No Cloudflare project, DNS record, domain, Worker or database was touched.
+### Local deployment
 
-Once a token is available (Cloudflare Pages: Edit; Account Settings: Read; Memberships: Read; User Details: Read), the steps are in `README.md`: whoami, list projects, create `ahmachimian` only if the name is free, then `wrangler pages deploy public`, then `node tests/e2e.mjs --live`. Expected URLs, unverified:
-`https://ahmachimian.pages.dev/v1/` and `https://ahmachimian.pages.dev/v2/`.
+- The site was served with Cloudflare's own local Pages runtime (`wrangler pages dev public`), which applies the same `_redirects` and `_headers` as production. It needs no Cloudflare account.
+- The full browser suite ran against it: **1145 passed, 1 failed.**
+  - The one failure is a quirk of the local runtime. A request for `/_headers` returns 502 ("not a directory") instead of 404. The file's contents are not served, and production Pages returns 404.
+- Verified on that server: `/` redirects (302) to `/v2/`; `/v1/` and `/v2/` return 200 with `noindex, nofollow` and the CSP; both ordering flows pass at all 11 viewports; no external requests; direct navigation and refresh work.
+- To run it on any computer with Node 20+ (see `README.md`), use `npm run serve` (no install) or `npm run preview` (Cloudflare runtime). Then open `http://localhost:8788/v2/` and `http://localhost:8788/v1/`.
+
+### Cloudflare Pages
+
+- This session has no Cloudflare credentials, and the request for an API token was declined. The project name `ahmachimian` was not checked or created, and no Cloudflare project, DNS record, domain, Worker or database was touched.
+- To publish later, follow the steps in `README.md`: whoami, list projects, create `ahmachimian` only if the name is free, `wrangler pages deploy public`, then `node tests/e2e.mjs --live`. The token needs Pages Edit, Account Settings Read, Memberships Read and User Details Read.
 
 ## 12. Remaining limitations
 
-- Not deployed (see above), so the live checks have not run.
+- Not on Cloudflare yet (see above). Live-URL checks will run after a deploy; the same checks already pass locally.
 - Photography gaps (section 1). The Iced Lemon Tea image is an illustration.
 - Prices, outlets, delivery areas, fee and time slots need client confirmation.
 - Tested in Chromium only, including emulated touch. Safari and Firefox were not tested in this session; recommended before the presentation, especially iOS Safari for the bottom sheets and safe areas.

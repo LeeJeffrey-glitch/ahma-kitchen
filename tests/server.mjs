@@ -1,6 +1,7 @@
 // Minimal static server that mimics the Cloudflare Pages behaviour this site
 // relies on: _redirects (exact paths), _headers (exact + splat), directory
-// trailing-slash redirects, index.html and 404.html. Test use only.
+// trailing-slash redirects, index.html and 404.html. Used for tests and for
+// previewing the site locally (npm run serve).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,7 +63,10 @@ export function start(port = 0) {
   return new Promise((resolve) => server.listen(port, '127.0.0.1', () => resolve(server)));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 8788);
-  start(port).then(() => console.log(`serving ${ROOT} on http://127.0.0.1:${port}`));
+  start(port).then(() => {
+    const base = `http://localhost:${port}`;
+    console.log(`Ah Ma Chi Mian running locally\n  V2 Modern Heritage:           ${base}/v2/\n  V1 Interactive Noodle Wheel:  ${base}/v1/\nPress Ctrl+C to stop.`);
+  });
 }

@@ -38,15 +38,27 @@ Each version's dishes, prices, outlets and copy live in its own `scripts/menu.js
 Prices are integer cents. The two versions keep the prices of their source designs,
 which differ; see `docs/REPORT.md`.
 
-## Run and test
+## Run locally
 
-Requires Node 20+. Playwright 1.63 with Chromium is used for browser tests.
+Requires Node 20 or later. There are no dependencies to install for this step.
 
 ```bash
 npm run serve
 ```
 
-Then open http://localhost:8788/v1/ or http://localhost:8788/v2/.
+Then open http://localhost:8788/v2/ (Modern Heritage) or http://localhost:8788/v1/
+(Interactive Noodle Wheel). http://localhost:8788/ redirects to `/v2/`, as it will in production.
+
+To preview with Cloudflare's own Pages runtime instead (downloads Wrangler once, no
+Cloudflare account needed):
+
+```bash
+npm run preview
+```
+
+## Test
+
+Playwright 1.63 with Chromium is used for browser tests.
 
 ```bash
 npm run test:unit
@@ -93,3 +105,6 @@ Then test the live site:
 ```bash
 BASE_URL=https://ahmachimian.pages.dev node tests/e2e.mjs --live
 ```
+
+The same command works against any running copy, for example
+`BASE_URL=http://localhost:8788 node tests/e2e.mjs --live` while `npm run preview` is running.
