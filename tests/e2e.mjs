@@ -371,7 +371,8 @@ const server = LIVE ? null : await start(0);
 const base = LIVE ? process.env.BASE_URL.replace(/\/$/, '') : `http://127.0.0.1:${server.address().port}`;
 console.log(`Testing ${base}`);
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+// E2E_PROXY=http://host:port routes the browser through a proxy (optional; e.g. a locked-down network).
+const browser = await chromium.launch(process.env.E2E_PROXY ? { proxy: { server: process.env.E2E_PROXY, bypass: 'localhost,127.0.0.1' } } : {});
 try {
   await routing(base);
   for (const version of Object.keys(VERSIONS)) {

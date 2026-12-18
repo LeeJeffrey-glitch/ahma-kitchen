@@ -118,24 +118,30 @@ Measured locally in Chromium without throttling, so the absolute times are optim
 
 ## 9–11. Deployment
 
-**Local deployment: done and verified.** **Cloudflare Pages: not deployed.**
+| Item | Value |
+| --- | --- |
+| Cloudflare Pages project | `ahmachimian` (new, standalone, production branch `main`) |
+| Production V1 URL | https://ahmachimian.pages.dev/v1/ |
+| Production V2 URL | https://ahmachimian.pages.dev/v2/ |
+| Root | https://ahmachimian.pages.dev/ redirects (302) to `/v2/` |
 
-### Local deployment
+The deploy was run by the client from their own PowerShell with Wrangler (Direct Upload of the `public/` folder only), after a browser login. The `ahmachimian` project was created because the name was free in their account's project list; no existing project, DNS record, domain, Worker or database was touched. I did not run the deploy myself. The checks below were run by me against the live URLs after the client confirmed both pages open.
 
-- The site was served with Cloudflare's own local Pages runtime (`wrangler pages dev public`), which applies the same `_redirects` and `_headers` as production. It needs no Cloudflare account.
-- The full browser suite ran against it: **1145 passed, 1 failed.**
-  - The one failure is a quirk of the local runtime. A request for `/_headers` returns 502 ("not a directory") instead of 404. The file's contents are not served, and production Pages returns 404.
-- Verified on that server: `/` redirects (302) to `/v2/`; `/v1/` and `/v2/` return 200 with `noindex, nofollow` and the CSP; both ordering flows pass at all 11 viewports; no external requests; direct navigation and refresh work.
-- To run it on any computer with Node 20+ (see `README.md`), use `npm run serve` (no install) or `npm run preview` (Cloudflare runtime). Then open `http://localhost:8788/v2/` and `http://localhost:8788/v1/`.
+### Live verification (run from this session)
 
-### Cloudflare Pages
+- `/` returns 302 to `/v2/`; `/v1/` and `/v2/` return 200; an unknown path returns the branded 404.
+- Headers on the live pages: `x-robots-tag: noindex, nofollow`, the strict Content-Security-Policy, `x-frame-options: DENY`, `cache-control: no-cache` on the HTML.
+- Not served (404): `/_headers`, `/originals/…`, `/tests/…`, `/README.md`, `/docs/…`. `/robots.txt` returns 200.
+- The full browser suite against the live URLs: **1146 passed, 0 failed.** That covers both ordering flows at all 11 viewports, no console errors, no failed or external requests (the site only loads its own files), pricing in cents, persistence across refresh, routing, direct URL refresh, and real touch swipe on the phone sizes.
+- I opened the screenshots from that live run (contact sheets in `docs/screenshots/`, rebuilt from the live site).
+- Not checked: a custom domain (none was requested), and Cloudflare's own dashboard settings.
 
-- This session has no Cloudflare credentials, and the request for an API token was declined. The project name `ahmachimian` was not checked or created, and no Cloudflare project, DNS record, domain, Worker or database was touched.
-- To publish later, follow the steps in `README.md`: whoami, list projects, create `ahmachimian` only if the name is free, `wrangler pages deploy public`, then `node tests/e2e.mjs --live`. The token needs Pages Edit, Account Settings Read, Memberships Read and User Details Read.
+### Also verified locally before the deploy
+
+The same suite passed against Cloudflare's local Pages runtime (1145 of 1146; the one failure was that local runtime answering `/_headers` with 502 instead of 404, which does not happen on the real service).
 
 ## 12. Remaining limitations
 
-- Not on Cloudflare yet (see above). Live-URL checks will run after a deploy; the same checks already pass locally.
 - Photography gaps (section 1). The Iced Lemon Tea image is an illustration.
 - Prices, outlets, delivery areas, fee and time slots need client confirmation.
 - Tested in Chromium only, including emulated touch. Safari and Firefox were not tested in this session; recommended before the presentation, especially iOS Safari for the bottom sheets and safe areas.

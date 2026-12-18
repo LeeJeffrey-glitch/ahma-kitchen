@@ -100,6 +100,8 @@ npx wrangler pages project create ahmachimian --production-branch main
 npx wrangler pages deploy public --project-name ahmachimian --branch main
 ```
 
+Production: https://ahmachimian.pages.dev/v2/ and https://ahmachimian.pages.dev/v1/.
+
 Then test the live site:
 
 ```bash
